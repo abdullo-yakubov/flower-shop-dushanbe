@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using FlowerShop.Infrastructure.Services;
@@ -44,7 +44,8 @@ builder.Services.AddSingleton<IFileStorageService>(sp =>
 });
 
 var smsProvider = builder.Configuration["Sms:Provider"] ?? "Mock";
-if (builder.Environment.IsDevelopment() || smsProvider.Equals("mock", StringComparison.OrdinalIgnoreCase))
+SmsProviderPolicy.EnsureAllowed(smsProvider, builder.Environment.IsDevelopment());
+if (smsProvider.Equals("mock", StringComparison.OrdinalIgnoreCase))
     builder.Services.AddScoped<ISmsService, MockSmsService>();
 else
     builder.Services.AddScoped<ISmsService, EskizSmsService>();
@@ -166,3 +167,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+

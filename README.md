@@ -25,7 +25,7 @@ Copy-Item .env.example .env   # заполните пароли и JWT_SECRET_KE
 ```
 
 **Только фронтенд на моках** — `cd flower-shop; npm install; npm run dev` (оставьте `VITE_API_URL` пустым).
-Тестовый OTP-код: `123456`, промокод: `WELCOME20`.
+Тестовый OTP-код `123456` доступен только при `Sms:Provider=Mock` в окружении Development. API откажется запускаться с mock SMS в других окружениях. Для реального развёртывания нужен работающий SMS-провайдер; текущий `EskizSmsService` пока не реализован. Промокод для демонстрации: `WELCOME20`.
 
 ## Проверки
 
@@ -41,3 +41,4 @@ cd flower-shop-backend && dotnet build FlowerShop.slnx -c Release && dotnet test
 - [ТЗ.md](ТЗ.md) — техническое задание: роли, функции, API, доменная модель.
 - [DEVELOPMENT.md](DEVELOPMENT.md) — что сделано и что осталось.
 - [CLAUDE.md](CLAUDE.md) — краткая памятка по архитектуре и бизнес-правилам.
+
